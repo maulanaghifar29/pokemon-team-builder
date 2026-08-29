@@ -1,26 +1,25 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "@heroui/styles";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-patrick: var(--next-font-patrick);
+  --font-luckiest: var(--next-font-luckiest);
+  --font-marker: var(--next-font-marker);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /*BG & Glass*/
+  --color-void-900: #0f172a;
+  --color-void-950: #020617;
+  --color-void-glass: rgba(30, 41, 59, 0.4);
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /*Accent */
+  --color-poke-yellow: #ffcb05;
+  --color-poke-yellow-glow: #ffe366; 
+
+  --color-poke-blue: #3164b0;
+  --color-poke-blue-glow: #4a85db; 
+  --color-poke-danger: #ef4444; 
+
+  --shadow-poke-yellow: 0 0 15px rgba(255, 203, 5, 0.5);
+  --shadow-poke-blue: 0 0 15px rgba(49, 100, 176, 0.6);
+  --shadow-poke-danger: 0 0 15px rgba(239, 68, 68, 0.5);
 }
