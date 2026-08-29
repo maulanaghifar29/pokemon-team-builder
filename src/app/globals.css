@@ -6,20 +6,15 @@
   --font-luckiest: var(--next-font-luckiest);
   --font-marker: var(--next-font-marker);
 
-  /*BG & Glass*/
-  --color-void-900: #0f172a;
-  --color-void-950: #020617;
-  --color-void-glass: rgba(30, 41, 59, 0.4);
-
-  /*Accent */
-  --color-poke-yellow: #ffcb05;
-  --color-poke-yellow-glow: #ffe366; 
-
+  --color-pk-canvas: #f8fafc;
+  --color-pk-glass: rgba(255, 255, 255, 0.65);
+  --color-poke-red: #ef4444;
   --color-poke-blue: #3164b0;
-  --color-poke-blue-glow: #4a85db; 
-  --color-poke-danger: #ef4444; 
+  --color-poke-yellow: #ffcb05;
 
-  --shadow-poke-yellow: 0 0 15px rgba(255, 203, 5, 0.5);
-  --shadow-poke-blue: 0 0 15px rgba(49, 100, 176, 0.6);
-  --shadow-poke-danger: 0 0 15px rgba(239, 68, 68, 0.5);
+  --color-glass: rgb(255 255 255 / 0.5);
+  --color-glass-border: rgb(255 255 255 / 0.3);
+
+  --shadow-glass: 0 8px 32px rgb(15 23 42 / 0.08);
+  --shadow-poke-btn: 0 4px 14px rgba(239, 68, 68, 0.3);
 }

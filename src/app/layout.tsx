@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import QueryProvider from "@/providers/QueryProvider";
 
 import { patrickHand, luckiestGuy, permanentMarker } from "@/app/font";
 
@@ -25,9 +26,11 @@ export default function RootLayout({
           antialiased
         `}
       >
-        <div className="relative mx-auto min-h-screen max-w-md border-x border-neutral-200 bg-white shadow-2xl">
-          {children}
-        </div>
+        <QueryProvider>
+          <div className="relative mx-auto min-h-screen max-w-md border-x border-neutral-200 bg-white shadow-2xl">
+            {children}
+          </div>
+        </QueryProvider>
       </body>
     </html>
   );
