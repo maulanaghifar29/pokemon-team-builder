@@ -1,4 +1,4 @@
-Pokedex Team Builder
+# Pokedex Team Builder
 
 A mobile-first web application built with Next.js (App Router), TypeScript, and Tailwind CSS that enables users to browse and assemble their dream team of up to 6 Pokemon using the official PokeAPI.
 
