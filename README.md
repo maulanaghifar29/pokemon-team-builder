@@ -8,12 +8,12 @@ A mobile-first web application built with Next.js (App Router), TypeScript, and 
 
 ## Tech Stack & Key Libraries
 
-- Framework: Next.js https://nextjs.org/ (App Router, React 19)
+- Framework: Next.js (App Router, React 19)
 - Language: TypeScript
-- Styling: Tailwind CSS https://tailwindcss.com/ & HeroUI https://heroui.com/
-- Animation: Framer Motion https://www.framer.com/motion/
-- State Management: Zustand https://github.com/pmndrs/zustand (LocalStorage persistence)
-- Data Fetching & Cache: TanStack Query v5 https://tanstack.com/query/latest (IndexedDB cache via idb-keyval)
+- Styling: Tailwind CSS & HeroUI
+- Animation: Framer Motion
+- State Management: Zustand (LocalStorage persistence)
+- Data Fetching & Cache: TanStack Query v5 (IndexedDB cache via idb-keyval)
 - Infinite Scroll: react-intersection-observer
 - Icons: @gravity-ui/icons
 
