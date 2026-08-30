@@ -2,10 +2,8 @@
 
 import Image from "next/image";
 import { Pokemon } from "@/types/pokemon";
-import { Volume2 } from "lucide-react";
-import { Button, Tooltip } from "@heroui/react";
+import { Button } from "@heroui/react";
 import { Plus, LockFill, TrashBin } from "@gravity-ui/icons";
-import { useState } from "react";
 
 interface Props {
   pokemon: Pokemon;
