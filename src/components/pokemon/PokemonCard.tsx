@@ -83,16 +83,17 @@ export default function PokemonCard({
     pokemon.stats.find((s) => s.stat.name === "speed")?.base_stat || 0;
 
   const handleClick = () => {
-    if (isAdded) {
-      onDelete(pokemon.id);
-      return;
-    }
+    switch (true) {
+      case isAdded:
+        onDelete(pokemon.id);
+        if (isAnimated) onToggleAnimation();
+        break;
 
-    if (isTeamFull) {
-      return;
+      case !isTeamFull:
+        onAdd(pokemon);
+        if (!isAnimated) handleImageClick();
+        break;
     }
-
-    onAdd(pokemon);
   };
 
   return (

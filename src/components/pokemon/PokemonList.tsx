@@ -48,6 +48,13 @@ export default function PokemonList() {
 
   return (
     <>
+      <div className="mx-4 mt-2 mb-1 px-4 py-1 bg-white/85 border-2 border-glass-border rounded-xl flex items-center justify-between text-xs text-poke-blue">
+        <div className="flex items-center gap-1.5 font-patrick">
+          <span>
+            <b>Tips:</b> Tap any Pokemon image to hear their cry & animate!
+          </span>
+        </div>
+      </div>
       <div className="grid grid-cols-2 gap-x-3 gap-y-5 p-3 w-full min-w-0">
         {pokemons.map((pokemon) => (
           <PokemonCard

@@ -42,7 +42,7 @@ const typeColorMap: Record<string, string> = {
 };
 
 export default function TeamModal({ isOpen, onClose }: Props) {
-  const { team, removePokemon, totalBaseXp } = useTeamStore();
+  const { team, removePokemon, totalBaseXp, clearTeam } = useTeamStore();
   const slots = Array.from({ length: 6 });
 
   return (
@@ -67,8 +67,9 @@ export default function TeamModal({ isOpen, onClose }: Props) {
                 if (!member) {
                   return (
                     <div
+                      onClick={onClose}
                       key={`empty-slot-${index}`}
-                      className="border-2 border-dashed border-slate-200 rounded-2xl p-4 flex items-center justify-center text-slate-400 bg-slate-50/50 h-[72px] transition-all hover:bg-slate-50"
+                      className="border-2 border-dashed border-slate-200 rounded-2xl p-4 flex items-center justify-center text-slate-400 bg-slate-50/50 h-18 transition-all hover:bg-slate-50 cursor-pointer"
                     >
                       <span className="font-patrick text-xs font-semibold tracking-wide flex items-center gap-1.5 text-slate-400">
                         <Shield /> Empty Slot {index + 1}
@@ -90,7 +91,7 @@ export default function TeamModal({ isOpen, onClose }: Props) {
                     key={member.id}
                     className="border-2 border-glass-border rounded-2xl p-2.5 flex items-center bg-glass drop-shadow-xs gap-3"
                   >
-                    <div className="relative w-14 h-14 bg-poke-yellow/20 border border-glass-border rounded-xl flex items-center justify-center p-1 shrink-0">
+                    <div className="relative w-14 h-14 bg-poke-yellow/40 border-2 border-glass-border drop-shadow-lg rounded-xl flex items-center justify-center p-1 shrink-0">
                       <Image
                         src={imageSrc}
                         alt={member.name}
@@ -145,15 +146,35 @@ export default function TeamModal({ isOpen, onClose }: Props) {
                 );
               })}
 
+              <Button
+                onClick={clearTeam}
+                isDisabled={team.length < 1}
+                className="w-full font-patrick text-xs font-bold text-poke-red hover:bg-red-50 rounded-xl px-2.5 h-8 border-2 bg-white/85 border-dashed border-slate-200"
+              >
+                <TrashBin></TrashBin>
+                Clear All
+              </Button>
+
               <div className="bg-white/85 border-2 border-glass-border rounded-2xl p-3 flex justify-between items-center shadow-xs">
                 <div>
                   <p className="font-patrick text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                     Combined Experience
                   </p>
-                  <p className="font-luckiest text-xl font-black text-poke-blue drop-shadow-[1px_1px_0_#FFCB05]">
-                    {totalBaseXp().toLocaleString()}{" "}
+                  <motion.p
+                    key={team.length}
+                    initial={{ scale: 1 }}
+                    animate={{
+                      scale: [1, 1.2, 1],
+                    }}
+                    transition={{
+                      duration: 0.2,
+                      ease: "backOut",
+                    }}
+                    className="font-luckiest text-xl font-black text-poke-blue drop-shadow-[1px_1px_0_#FFCB05]"
+                  >
+                    {totalBaseXp.toLocaleString()}{" "}
                     <span className="text-xs font-bold text-slate-500">XP</span>
-                  </p>
+                  </motion.p>
                 </div>
                 <div className="text-right">
                   <span className="font-patrick text-xs font-bold px-2.5 py-1 rounded-full bg-poke-yellow/40 border border-poke-blue text-poke-blue">
