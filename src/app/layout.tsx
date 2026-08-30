@@ -5,8 +5,11 @@ import QueryProvider from "@/providers/QueryProvider";
 import { patrickHand, luckiestGuy, permanentMarker } from "@/app/font";
 
 export const metadata: Metadata = {
-  title: "Pokemon Team Builder",
-  description: "Pokemon Team Builder (Mobile-Only MVP)",
+  title: "Pokedex",
+  description: "Pokemon Team Builder",
+  icons: {
+    icon: "/icon/pokeball.svg",
+  },
 };
 
 export default function RootLayout({

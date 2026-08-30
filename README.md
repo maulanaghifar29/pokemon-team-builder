@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+⚡ Pokedex Team Builder
 
-## Getting Started
+A mobile-first web application built with Next.js (App Router), TypeScript, and Tailwind CSS that enables users to browse and assemble their dream team of up to 6 Pokémon using the official PokeAPI.
 
-First, run the development server:
+## 🚀 Live Demo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🔗 Live Demo on Vercel https://pokedex-teambuilder-five.vercel.app
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack & Key Libraries
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Framework: Next.js https://nextjs.org/ (App Router, React 19)
+- Language: TypeScript
+- Styling: Tailwind CSS https://tailwindcss.com/ & HeroUI https://heroui.com/
+- Animation: Framer Motion https://www.framer.com/motion/
+- State Management: Zustand https://github.com/pmndrs/zustand (LocalStorage persistence)
+- Data Fetching & Cache: TanStack Query v5 https://tanstack.com/query/latest (IndexedDB cache via idb-keyval)
+- Infinite Scroll: react-intersection-observer
+- Icons: @gravity-ui/icons
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏃‍♂️ How to Run Locally
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+- Node.js 18.x or later
+- npm, yarn, or pnpm
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation & Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Clone this repository:
+   git clone https://github.com/maulanaghifar29/pokemon-team-builder.git
+   cd pokemon-team-builder
+2. Install dependencies:
+   npm install
+3. Run the development server:
+   npm run dev
+4. Open in browser:
+   Navigate to http://localhost:3000
+5. Run production build check:
+   npm run build
