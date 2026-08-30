@@ -1,12 +1,12 @@
-⚡ Pokedex Team Builder
+Pokedex Team Builder
 
-A mobile-first web application built with Next.js (App Router), TypeScript, and Tailwind CSS that enables users to browse and assemble their dream team of up to 6 Pokémon using the official PokeAPI.
+A mobile-first web application built with Next.js (App Router), TypeScript, and Tailwind CSS that enables users to browse and assemble their dream team of up to 6 Pokemon using the official PokeAPI.
 
-## 🚀 Live Demo
+## Live Demo
 
 🔗 Live Demo on Vercel https://pokedex-teambuilder-five.vercel.app
 
-## 🛠️ Tech Stack & Key Libraries
+## Tech Stack & Key Libraries
 
 - Framework: Next.js https://nextjs.org/ (App Router, React 19)
 - Language: TypeScript
@@ -17,7 +17,7 @@ A mobile-first web application built with Next.js (App Router), TypeScript, and 
 - Infinite Scroll: react-intersection-observer
 - Icons: @gravity-ui/icons
 
-## 🏃‍♂️ How to Run Locally
+## How to Run Locally
 
 ### Prerequisites
 

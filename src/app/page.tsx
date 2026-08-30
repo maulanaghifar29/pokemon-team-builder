@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import SplashScreen from "@/components/shared/SplashScreen";
 import Header from "@/components/shared/Header";
@@ -9,15 +9,7 @@ import StickyFooter from "@/components/shared/StickyFooter";
 import TeamModal from "@/components/shared/TeamModal";
 import { useTeamStore } from "@/store/useTeamStore";
 
-const emptySubscribe = () => () => {};
-
 export default function Home() {
-  const isMounted = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false,
-  );
-
   const [showSplash, setShowSplash] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { team } = useTeamStore();
@@ -30,17 +22,9 @@ export default function Home() {
     }
   }, [isModalOpen]);
 
-  if (!isMounted) {
-    return (
-      <main className="min-h-screen bg-slate-950 flex items-center justify-center">
-        <SplashScreen onFinish={() => setShowSplash(false)} />
-      </main>
-    );
-  }
-
   return (
-    <main className="pt-18 relative min-h-screen max-w-md mx-auto overflow-x-hidden bg- bg-poke-yellow/15">
-      <AnimatePresence>
+    <main className="pt-18 relative min-h-screen max-w-md mx-auto overflow-x-hidden bg-poke-yellow/15">
+      <AnimatePresence mode="wait">
         {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
       </AnimatePresence>
 
