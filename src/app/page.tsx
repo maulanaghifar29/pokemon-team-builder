@@ -5,8 +5,8 @@ import { AnimatePresence } from "framer-motion";
 import SplashScreen from "@/components/shared/SplashScreen";
 import Header from "@/components/shared/Header";
 import PokemonList from "@/components/pokemon/PokemonList";
-// import StickyFooter from "@/components/shared/StickyFooter";
-// import TeamModal from "@/components/shared/TeamModal";
+import StickyFooter from "@/components/shared/StickyFooter";
+import TeamModal from "@/components/shared/TeamModal";
 import { useTeamStore } from "@/store/useTeamStore";
 
 const emptySubscribe = () => () => {};
@@ -39,18 +39,18 @@ export default function Home() {
   }
 
   return (
-    <main className="pt-16 relative min-h-screen max-w-md mx-auto overflow-x-hidden bg- bg-poke-yellow/15">
+    <main className="pt-18 relative min-h-screen max-w-md mx-auto overflow-x-hidden bg- bg-poke-yellow/15">
       <AnimatePresence>
         {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
       </AnimatePresence>
 
       <Header />
       <PokemonList />
-      {/* <StickyFooter
+      <StickyFooter
         teamCount={team.length}
         onOpenModal={() => setIsModalOpen(true)}
       />
-      <TeamModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} /> */}
+      <TeamModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </main>
   );
 }

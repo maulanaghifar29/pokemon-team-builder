@@ -5,6 +5,7 @@ import { useInView } from "react-intersection-observer";
 import PokemonCard from "@/components/pokemon/PokemonCard";
 import { usePokemonInfinite } from "@/hooks/usePokeInfinite";
 import { useTeamStore } from "@/store/useTeamStore";
+import { useState } from "react";
 
 export default function PokemonList() {
   const {
@@ -17,7 +18,8 @@ export default function PokemonList() {
     fetchNextPage,
   } = usePokemonInfinite();
 
-  const { team, addPokemon } = useTeamStore();
+  const [activeAnimatedId, setActiveAnimatedId] = useState<number | null>(null);
+  const { team, addPokemon, removePokemon } = useTeamStore();
   const isTeamFull = team.length >= 6;
 
   const { ref, inView } = useInView({
@@ -29,6 +31,10 @@ export default function PokemonList() {
       fetchNextPage();
     }
   }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+
+  const handleToggleAnimation = (id: number) => {
+    setActiveAnimatedId((prevId) => (prevId === id ? null : id));
+  };
 
   if (isError) {
     return (
@@ -42,14 +48,17 @@ export default function PokemonList() {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 p-3.5">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-5 p-3 w-full min-w-0">
         {pokemons.map((pokemon) => (
           <PokemonCard
             key={pokemon.id}
             pokemon={pokemon}
             onAdd={addPokemon}
+            onDelete={removePokemon}
             isAdded={team.some((p) => p.id === pokemon.id)}
             isTeamFull={isTeamFull}
+            isAnimated={activeAnimatedId === pokemon.id}
+            onToggleAnimation={() => handleToggleAnimation(pokemon.id)}
           />
         ))}
       </div>
